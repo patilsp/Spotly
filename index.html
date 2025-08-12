@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotly - Identify Nature with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E8B57',
+                        secondary: '#3CB371',
+                        accent: '#4682B4',
+                        earth: '#8B4513',
+                        light: '#F5FFFA',
+                        dark: '#2F4F4F'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        .app-store-btn:hover {
+            transform: translateY(-5px);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #2E8B57 0%, #4682B4 100%);
+        }
+        .mockup-screen {
+            background: linear-gradient(to bottom, #2E8B57, #4682B4);
+        }
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.active {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Header -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-camera text-primary text-2xl"></i>
+                <span class="text-2xl font-bold text-primary">Spotly</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#features" class="font-medium hover:text-primary transition">Features</a>
+                <a href="#how-it-works" class="font-medium hover:text-primary transition">How It Works</a>
+                <a href="#testimonials" class="font-medium hover:text-primary transition">Reviews</a>
+                <a href="#download" class="font-medium hover:text-primary transition">Download</a>
+            </nav>
+            <button id="menu-toggle" class="md:hidden text-dark">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <a href="#download" class="hidden md:block bg-primary hover:bg-secondary text-white font-semibold py-2 px-6 rounded-full transition duration-300 transform hover:-translate-y-1">
+                Download App
+            </a>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#features" class="font-medium hover:text-primary transition py-2">Features</a>
+                <a href="#how-it-works" class="font-medium hover:text-primary transition py-2">How It Works</a>
+                <a href="#testimonials" class="font-medium hover:text-primary transition py-2">Reviews</a>
+                <a href="#download" class="font-medium hover:text-primary transition py-2">Download</a>
+                <a href="#download" class="bg-primary hover:bg-secondary text-white font-semibold py-2 px-6 rounded-full transition duration-300 text-center">
+                    Download App
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-28 hero-bg">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Discover Nature with <span class="text-yellow-300">AI Power</span>
+                </h1>
+                <p class="text-xl text-gray-100 mb-8 max-w-lg">
+                    Instantly identify animals, birds, plants, and objects using advanced AI technology. Learn fascinating facts about everything around you.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#download" class="bg-white text-primary font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 transform hover:-translate-y-1 text-center">
+                        <i class="fas fa-download mr-2"></i> Download Now
+                    </a>
+                    <a href="#features" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white/10 transition duration-300 text-center">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative animate-float">
+                    <div class="w-64 h-96 md:w-72 md:h-[450px] bg-gray-800 rounded-[40px] p-4 shadow-2xl">
+                        <div class="w-full h-full bg-white rounded-[30px] overflow-hidden mockup-screen">
+                            <div class="p-4 h-full flex flex-col items-center justify-center">
+                                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-48 h-48 mb-4" />
+                                <h3 class="text-xl font-bold text-primary">Red Maple Tree</h3>
+                                <p class="text-gray-600">Acer rubrum • Aceraceae</p>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gray-400 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Discover what makes Spotly the ultimate nature identification tool
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-paw text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Animal Recognition</h3>
+                    <p class="text-gray-600">
+                        Identify mammals, reptiles, amphibians, and insects with incredible accuracy.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-dove text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bird Identification</h3>
+                    <p class="text-gray-600">
+                        Recognize over 1,000 bird species with detailed information about each.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-leaf text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Plant Database</h3>
+                    <p class="text-gray-600">
+                        Discover flowers, trees, shrubs, and herbs with botanical details.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-camera text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Scanning</h3>
+                    <p class="text-gray-600">
+                        Get results in seconds with our advanced AI-powered recognition engine.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-book text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Detailed Facts</h3>
+                    <p class="text-gray-600">
+                        Learn fascinating facts, habitat information, and conservation status.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg feature-card transition-all duration-500 hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-history text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">History Tracking</h3>
+                    <p class="text-gray-600">
+                        Keep track of all your discoveries in a personalized nature journal.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How Spotly Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Discovering nature has never been easier with our simple 3-step process
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-6">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Snap a Photo</h3>
+                    <p class="text-gray-600">
+                        Point your camera at any animal, bird, plant, or object in nature.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-6">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Get Instant Results</h3>
+                    <p class="text-gray-600">
+                        Our AI analyzes your photo and provides detailed information within seconds.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-6">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Learn & Explore</h3>
+                    <p class="text-gray-600">
+                        Save discoveries to your personal nature journal and explore related species.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">User Reviews</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Hear from nature enthusiasts who love Spotly
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg testimonial-card transition-all duration-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold mr-4">
+                            MJ
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Michael Johnson</h4>
+                            <p class="text-gray-600 text-sm">Nature Photographer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "This app has completely transformed my hiking experiences. I can now identify every bird I see and learn about the plants around me."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg testimonial-card transition-all duration-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-white font-bold mr-4">
+                            SR
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah Roberts</h4>
+                            <p class="text-gray-600 text-sm">Biology Teacher</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "As a biology teacher, I use Spotly to help my students identify specimens during field trips. The accuracy is impressive."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-light rounded-2xl p-6 shadow-lg testimonial-card transition-all duration-500">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-earth flex items-center justify-center text-white font-bold mr-4">
+                            DP
+                        </div>
+                        <div>
+                            <h4 class="font-bold">David Peterson</h4>
+                            <p class="text-gray-600 text-sm">Gardening Enthusiast</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "I've discovered over 20 different species in my garden that I didn't know about. The app is incredibly accurate and user-friendly."
+                    </p>
+                    <div class="flex text-yellow-400 mt-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="download" class="py-16 hero-bg">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Start Your Nature Discovery Journey</h2>
+                <p class="text-xl text-gray-100 mb-8">
+                    Download Spotly today and unlock the secrets of the natural world around you.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#" class="app-store-btn bg-black text-white py-4 px-8 rounded-xl flex items-center justify-center space-x-3 transition duration-300 transform hover:-translate-y-1">
+                        <i class="fab fa-apple text-3xl"></i>
+                        <div class="text-left">
+                            <div class="text-xs">Download on the</div>
+                            <div class="text-xl font-bold">App Store</div>
+                        </div>
+                    </a>
+                    <a href="#" class="app-store-btn bg-black text-white py-4 px-8 rounded-xl flex items-center justify-center space-x-3 transition duration-300 transform hover:-translate-y-1">
+                        <i class="fab fa-google-play text-3xl"></i>
+                        <div class="text-left">
+                            <div class="text-xs">Get it on</div>
+                            <div class="text-xl font-bold">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-camera text-primary text-2xl"></i>
+                        <span class="text-2xl font-bold">Spotly</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Empowering nature lovers with AI-powered identification tools to explore and learn about the natural world.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white transition">How It Works</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Reviews</a></li>
+                        <li><a href="#download" class="text-gray-400 hover:text-white transition">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Tutorials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Support Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2"></i>
+                            <span>support@spotly.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+                            <span>San Francisco, CA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 Spotly. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu and animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
